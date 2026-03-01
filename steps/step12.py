@@ -1,5 +1,5 @@
+# 12단계 가변 길이 인수(개선 편)
 import numpy as np
-
 
 class Variable:
     def __init__(self, data):
@@ -35,7 +35,7 @@ def as_array(x):
 
 
 class Function:
-    def __call__(self, *inputs):
+    def __call__(self, *inputs):        # 별표를 붙인다.
         xs = [x.data for x in inputs]
         ys = self.forward(*xs)
         if not isinstance(ys, tuple):
@@ -46,6 +46,8 @@ class Function:
             output.set_creator(self)
         self.inputs = inputs
         self.outputs = outputs
+        
+        # 리스트원소가 하나라면 첫 번째 원소를 반환한다.
         return outputs if len(outputs) > 1 else outputs[0]
 
     def forward(self, xs):

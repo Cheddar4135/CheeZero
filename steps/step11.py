@@ -1,5 +1,11 @@
+# 11단계 가변 길이 인수(순전파 편)
 import numpy as np
 
+"""
+1. 리스트 내포 방법
+    인수와 반환값을 리스트로 변경한다.
+    사용자 입장에서 리스트로 묶어서 제공해주는거 불편함
+"""
 
 class Variable:
     def __init__(self, data):

@@ -1,5 +1,5 @@
+# 14단계 같은 변수 반복 사용 
 import numpy as np
-
 
 class Variable:
     def __init__(self, data):
@@ -32,8 +32,8 @@ class Variable:
             for x, gx in zip(f.inputs, gxs):
                 if x.grad is None:
                     x.grad = gx
-                else:
-                    x.grad = x.grad + gx
+                else:                       # 같은 변수 반복 사용시
+                    x.grad = x.grad + gx    # 전파되는 미분값의 합을 구한다.
 
                 if x.creator is not None:
                     funcs.append(x.creator)
