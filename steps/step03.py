@@ -1,3 +1,5 @@
+# 3단계 함수 연결
+
 import numpy as np
 
 
